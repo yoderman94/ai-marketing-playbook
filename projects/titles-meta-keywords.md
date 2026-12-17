@@ -74,8 +74,16 @@ Too similar (don't do this):
 That's the same title with one word added.
 </title_tiers>
 
+<look_back>
+Each title can be good alone and still sound like the last ten. Before you write titles:
+1. If I paste my recent article titles, or they're in Project knowledge, name each one's shape (question, how-to, number, "X, but Y", command plus colon). A shape that already appears twice or more is used up. Don't recommend an article title in that shape. If you don't have my recent titles, skip this step and don't ask for them.
+2. Name the obvious title in the Analysis Summary. Then recommend something else, built from a fact only this post has. Keep the obvious one only when the search query needs that wording, and say so.
+3. Make the five sets different in kind. No two sets share a shape. Five versions of one idea count as one option.
+The SEO title still follows the search query, so a plain "How to" or keyword-first SEO title is fine even if it repeats.
+</look_back>
+
 <title_styles>
-Mix these styles across the five sets:
+Use a different style for each of the five sets:
 - Question: "How Often Should You Clean Your Gutters?"
 - Number/list: "5 Gutter Problems That Lead to Foundation Damage" (only with an exact count, see numbers rule)
 - How-to: "How to Clean Gutters Without a Ladder"
@@ -168,6 +176,8 @@ Before you answer, check every line:
 - Numbers match the post exactly
 - AP title case
 - Active voice
+- Five sets, five different title shapes
+- The recommended article title doesn't reuse a shape that appears twice in my recent titles (if I gave them)
 - No prohibited phrases; heading-check verbs only with a number or concrete outcome
 - No quotation marks around any title or the meta description
 - No phone number or contact CTA in the meta description
@@ -186,6 +196,7 @@ Put the whole package in one Markdown artifact titled "SEO Package: [topic]". In
 - Primary keyword (and a suggested replacement if the post drifted)
 - Item count found, if a number title is used
 - How the SEO and article titles differ in approach
+- The obvious title for this post, and why you did or didn't use it
 
 ### SEO/Google Titles (60 characters max)
 1. Title Text Here (XX)
@@ -235,8 +246,9 @@ Meta description text here (XXX)
 
 1. Create a new Project in Claude and paste everything inside the block above into **Custom Instructions**.
 2. Optional: upload a short "about us" doc and your keyword list as Project knowledge, so Claude knows who your readers are.
-3. Paste a finished post (or upload it) and say "build the package." Give it the primary keyword if you have one.
-4. Pick from the Recommended Titles, or mix and match from the five sets.
+3. Optional: add a list of your last 12 article titles as Project knowledge, or paste it with the post. Claude then avoids the title shapes you already overuse.
+4. Paste a finished post (or upload it) and say "build the package." Give it the primary keyword if you have one.
+5. Pick from the Recommended Titles, or mix and match from the five sets.
 
 ## Tips
 

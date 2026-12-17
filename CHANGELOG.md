@@ -2,6 +2,12 @@
 
 Changes to the AI Marketing Playbook as a whole. Each pipeline folder also keeps its own changelog where it has one.
 
+## 2026-12-17
+
+### Changed
+- Titles step in `projects/titles-meta-keywords.md`, `cowork/private-schools/` and `claude-code/b2b-blog-pipeline/` (v2.4.0): check your recent titles first, name the obvious title, and make the five sets different in kind.
+- `claude-code/b2b-blog-pipeline/` Stage 11: two cover scene ideas with two models each.
+
 ## 2026-10-09
 
 ### Added

@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > `VERSION` to `1.0.0` and start a fresh changelog for that vertical. The
 > entries below track the template itself, not any cloned pipeline.
 
+## [2.4.0] - 2026-12-17
+
+### Added
+- Stage 4, "Look Back Before You Write Titles": list the last 12 article titles, skip a title shape that
+  already appears twice, name the default title first, and make the 5 sets different in kind.
+- Stage 11, Step 2a: look at the last 12 covers first, and name the default picture.
+
+### Changed
+- Stage 11 makes 2 scene ideas with 2 models each, not one prompt for all 4 models. Still 4 images per post.
+
 ## [2.3.1] - 2026-11-16
 
 ### Changed

@@ -50,6 +50,19 @@ Each set of three must maintain the same core concept but be meaningfully differ
 - Article: Local SEO Tips to Help Your [YOUR_VERTICAL] Company Get Found (55) ← TOO SIMILAR, just added "to Help Your" and "Get Found"
 - These are essentially the same title with filler words added
 
+### Look Back Before You Write Titles
+Each title can be good alone and still sound like the last ten. Do these steps before you write a title:
+
+1. **List the last 12 article titles.** Run this from the project folder. If it prints nothing, skip to step 3.
+   ```bash
+   python3 -c "import glob,os,re; fs=sorted(glob.glob('posts/**/*-draft.md',recursive=True)+glob.glob('output/**/*-draft.md',recursive=True),key=os.path.basename,reverse=True); ts=[re.search(r'^## .+\(\d+\)\s*$',open(f,encoding='utf-8').read(),re.M) for f in fs]; print(*[t.group().strip() for t in ts if t][:12],sep='\n')"
+   ```
+2. **Name each title's shape.** Examples: question, how-to, number, "X. Here's How Y", "X, but Y", "Before You X, Do Y", command plus colon. A shape that already appears twice or more in the 12 is used up. Don't recommend an article title in that shape.
+3. **Name the obvious title.** Write one line in the Analysis Summary: "The default title here is: ...". Then recommend something else, built from a fact only this post has. Keep the default only when the search query needs that wording, and say so.
+4. **Make the 5 sets different in kind.** No two sets share a title shape. Five versions of one idea count as one option.
+
+This covers the article title first. The SEO title still follows search intent and the primary keyword, so a plain "How to" or keyword-first SEO title is fine even if it repeats. If every good option is used up, pick the best one and note it in the Analysis Summary. Never stop the run for this.
+
 ### Generate 5 Sets
 Produce 5 complete sets (SEO + Article + Image) using a mix of these title styles:
 1. **Question format**: "How Can [YOUR_VERTICAL] Companies Rank Higher in Local Search?"
@@ -189,6 +202,8 @@ Run these checks on every title and meta description before presenting:
 
 - [ ] Accurate character count (counted twice)
 - [ ] Active voice (mandatory)
+- [ ] Looked back at the last 12 article titles. The recommended article title's shape doesn't already appear twice there (or the exception is noted)
+- [ ] The 5 sets use 5 different title shapes
 - [ ] No prohibited phrases
 - [ ] No quotation marks around titles or descriptions
 - [ ] Numerical accuracy matches content exactly

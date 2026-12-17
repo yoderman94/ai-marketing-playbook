@@ -1,8 +1,8 @@
 # Stage 11: AI Cover Image + Alt Text
 
 ## Purpose
-Turn the finished draft into a cover/hero image. Generate four candidates from
-four models so a human picks one, then write the alt text for the picked image.
+Turn the finished draft into a cover/hero image. Generate four candidates
+(two scene ideas, two models each) so a human picks one, then write the alt text for the picked image.
 
 This stage runs **after** Stage 9 (QC report) and the optional Stage 10 template
 cover, on a draft that is otherwise publication-ready. Stage 10 sets the title on a
@@ -96,7 +96,25 @@ Two things not to do:
   names do not reliably map to what `images_models_list` exposes as callable.
   Several models listed on that page have been missing from the live catalog.
 
-### Step 2 — Build the cover prompt
+### Step 2a — Look back at recent covers
+
+Each cover can be fine alone, and the blog page can still look like one picture
+repeated: the same desk, the same doorway. Do this before you write a prompt:
+
+1. Look at the last 12 covers, one image per post: `*-cover-*.png` in `posts/`
+   and `output/`, newest first. If there are none, skip to item 3.
+2. List the main object and the setting of each one. A main object or setting
+   that already appears twice or more is used up for this cover.
+3. After you read the draft in Step 2b, name the obvious picture in one line:
+   "The default here is an empty desk with papers."
+4. Write **two scene ideas that differ in kind**: a different main object and a
+   different setting, not two angles on one scene. Build each from a fact in
+   this draft. Neither is the default, unless you can say in one sentence why
+   this post needs it.
+
+This never overrides the rule files. Finished covers stay as they are.
+
+### Step 2b — Build the two cover prompts
 
 Read the finished draft **in full**, including the conclusion. The cover comes
 from what the post actually argues, not from its title.
@@ -120,11 +138,12 @@ professional services, and has a fallback clause for anything else. For this
 template's vertical, [YOUR_VERTICAL], use the matching profile if there is one,
 otherwise infer the audience and register from the draft itself.
 
-Build **one** photographic prompt. Include subject, setting, lighting with both
+Build one photographic prompt for **each** of the two scene ideas (Scene A and
+Scene B). In each, include subject, setting, lighting with both
 direction and quality, a palette of 3 to 5 colors, composition, lens and
 perspective, up to two style anchors, and technical cues.
 
-Hard rules for the prompt:
+Hard rules for both prompts:
 
 - Photorealism only. One coherent scene. No split narrative, no montage.
 - Maximum two style anchors, from photography and editorial traditions only.
@@ -147,15 +166,15 @@ Then look at the render. This failure is silent, and only your eye catches it.
 
 ### Step 3 — Generate four candidates
 
-| Model | Magnific slug | Resolutions |
-|---|---|---|
-| Google Nano Banana Pro | `imagen-nano-banana-2` | 1k / 2k / 4k |
-| Google Nano Banana 2 | `imagen-nano-banana-2-flash` | 1k / 2k / 4k |
-| Seedream 4.5 | `seedream-4-5` | 2k / 4k |
-| Flux.2 Pro | `flux-2` | 1k / 2k |
+| Model | Magnific slug | Resolutions | Scene |
+|---|---|---|---|
+| Google Nano Banana Pro | `imagen-nano-banana-2` | 1k / 2k / 4k | A |
+| Google Nano Banana 2 | `imagen-nano-banana-2-flash` | 1k / 2k / 4k | B |
+| Seedream 4.5 | `seedream-4-5` | 2k / 4k | A |
+| Flux.2 Pro | `flux-2` | 1k / 2k | B |
 
-Call `mcp__magnific__images_generate` once per model, with the **same** prompt,
-the aspect ratio from the gate, and `resolution: 2k`. All four support 2k, and
+Call `mcp__magnific__images_generate` once per model, with its scene's
+prompt, the aspect ratio from the gate, and `resolution: 2k`. All four support 2k, and
 2k clears both 1920x1080 and 1080x1080.
 
 In past runs Nano Banana Pro gave the best light, the deepest subject separation
@@ -192,16 +211,16 @@ Generated YYYY-MM-DD via Magnific at `resolution: 2k`, 16:9. Every candidate
 clears this project's 1920x1080 minimum. Models snap to their own pixel
 dimensions, so the delivered ratio is approximately 16:9, not exactly.
 
-| File | Model | Dimensions | Magnific link |
-|---|---|---|---|
-| `output/[slug]-cover-imagen-nano-banana-2.png` | Nano Banana Pro | WxH | [webUrl] |
-| `output/[slug]-cover-imagen-nano-banana-2-flash.png` | Nano Banana 2 | WxH | [webUrl] |
-| `output/[slug]-cover-seedream-4-5.png` | Seedream 4.5 | WxH | [webUrl] |
-| `output/[slug]-cover-flux-2.png` | Flux.2 Pro | WxH | [webUrl] |
+| File | Scene | Model | Dimensions | Magnific link |
+|---|---|---|---|---|
+| `output/[slug]-cover-imagen-nano-banana-2.png` | A: [main object] | Nano Banana Pro | WxH | [webUrl] |
+| `output/[slug]-cover-imagen-nano-banana-2-flash.png` | B: [main object] | Nano Banana 2 | WxH | [webUrl] |
+| `output/[slug]-cover-seedream-4-5.png` | A: [main object] | Seedream 4.5 | WxH | [webUrl] |
+| `output/[slug]-cover-flux-2.png` | B: [main object] | Flux.2 Pro | WxH | [webUrl] |
 
 **Cover alt text:** [see Step 6]
 
-Concept: [one line on what you shot and why, read from the body and the
+Concept: [one line per scene on what you shot and why, read from the body and the
 conclusion. Note that you checked Seedream for painted text.]
 ```
 
@@ -240,9 +259,11 @@ Before you call the stage done:
 - [ ] `reference/image-settings.md` was read, and its ratio and minimum were
       actually used
 - [ ] All four model slugs were confirmed live, or a substitution was stated
-- [ ] The prompt contains no hex codes, no photographer name, and no named
+- [ ] The last 12 covers were checked, and the two scenes differ in main object and
+      setting
+- [ ] Neither prompt contains hex codes, a photographer name, or a named
       document, sign, or screen
-- [ ] The prompt reserves negative space in the upper-left third
+- [ ] Each prompt reserves negative space in the upper-left third
 - [ ] Four PNGs exist at `[slug]-cover-*.png` beside the draft, or every failure is logged
 - [ ] Each PNG clears the minimum resolution and matches the aspect ratio
 - [ ] The Seedream render was eyeballed for painted text in the overlay zone
