@@ -154,10 +154,10 @@ This pattern matters because AI search engines chunk content for citation at the
 Example:
 ```
 ## How Can [YOUR_VERTICAL] Companies Improve Their Google Business Profile?
-A fully optimized Google Business Profile helps [YOUR_VERTICAL] companies show up in map pack results when homeowners search for local [SERVICE_PROVIDER]s. Companies that complete every section and actively manage reviews typically see 25-40% more calls from local search. The biggest gains come from posting weekly service updates, responding to every review within 48 hours, and adding service-area cities directly in the description.
+A fully optimized Google Business Profile helps [YOUR_VERTICAL] companies show up in map pack results when homeowners search for local [SERVICE_PROVIDER]s. The profiles that win calls are complete, current and active: every section filled, fresh photos, and a reply on every review. The biggest gains come from posting weekly service updates, answering reviews quickly, and adding service-area cities directly in the description.
 ```
 
-The first sentence answers the question directly. The second adds the supporting outcome. The third gives concrete tactics. A reader, a featured snippet, and an AI search engine can all use this block on its own.
+The first sentence answers the question directly. The second says what sets a strong profile apart. The third gives concrete tactics. The example has no numbers on purpose (2026-12-18). A number in a real answer comes from a cited source or your own records, never from this example. A reader, a featured snippet, and an AI search engine can all use this block on its own.
 
 ### Standalone Readability Rule
 Treat every H2 and H3 section like a standalone unit. If a reader (or an AI tool) pulled just that section out of the article with no surrounding context, would it still make sense? If a section starts with "this approach," "as mentioned above," or "the next step is," it depends on prior context. Restructure so the block stands alone. Add a brief framing sentence at the start if needed.
@@ -167,6 +167,20 @@ Treat every H2 and H3 section like a standalone unit. If a reader (or an AI tool
 ## Citation Requirements
 
 EVERY statistic MUST be cited. Follow the 5-format citation rotation system in `reference/citation-formats.md`. Read that file before writing — it defines the only acceptable citation formats, rotation rules, and verification requirements.
+
+---
+
+## First-Person Facts (Google rater guidelines, 2026-12-18)
+
+AI writes the draft, but the byline is a real person at [YOUR_AGENCY]. Google's December 2026
+rater guidelines rate invented experience as untrustworthy.
+- A first-person fact is a "we", "our" or "I" line that states a number, a time span or an
+  event: "we audited 200 sites", "in our 15 years", "last quarter we saw".
+- Write one only when the brief, the inputs or a file you were given states it. Use that
+  number exactly.
+- If no source states it, reword the line to the second or third person with a cited
+  source, or cut it. Never invent an agency result or client story.
+- Voice lines with no fact ("we know budgets are tight") are fine.
 
 ---
 
@@ -499,6 +513,8 @@ This prints a markdown report showing prohibited-phrase hits, readability metric
 5. **H2 question + answer-pattern check.** For each question-format H2, confirm: (a) the answer follows immediately after the heading, (b) it's approximately 50 words (±20%, so 40-60 words), (c) the first sentence is the direct answer — not backstory, not context. Restructure if the answer is buried. **This check requires semantic judgment.**
 
 6. **Required-elements completeness.** Confirm each item from the Pre-Write Scratchpad checklist is present in the final draft. If anything is missing, add it before saving.
+
+6c. **First-person check (2026-12-18).** Find every "we", "our" and "I" line that states a number, a time span or an event. Confirm each one in the brief or inputs, or reword or cut it. See "First-Person Facts".
 
 7. **Prohibited-phrase awareness pass.** Stage 3 runs the full automated scan via `scripts/qc.sh` (if configured). At this stage, spot-check for the obvious offenders that crept in despite the scratchpad: leverage, streamline, dive into, in today's, holistic, robust, unlock, delve, navigate, landscape, cutting-edge, utilize, foster, harness. Fix any you find. Stage 3 catches the rest.
 

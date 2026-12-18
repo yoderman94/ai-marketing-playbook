@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > `VERSION` to `1.0.0` and start a fresh changelog for that vertical. The
 > entries below track the template itself, not any cloned pipeline.
 
+## [2.5.0] - 2026-12-18
+
+### Added
+- Stage 2, "First-Person Facts" (Google's December 2026 rater guidelines): a "we", "our" or "I" line with a number, time span or event needs a source in the brief or inputs, or gets reworded. Self-audit step 6c checks it.
+
+### Changed
+- Stage 2 answer-pattern example: the unsourced "25-40% more calls" figure is gone. The example has no number.
+
 ## [2.4.0] - 2026-12-17
 
 ### Added

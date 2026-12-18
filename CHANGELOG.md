@@ -2,6 +2,11 @@
 
 Changes to the AI Marketing Playbook as a whole. Each pipeline folder also keeps its own changelog where it has one.
 
+## 2026-12-18
+
+### Changed
+- `claude-code/b2b-blog-pipeline/` (v2.5.0) Stage 2, from Google's December 2026 rater guidelines: a first-person fact ("we audited 200 sites") needs a source in the brief or inputs, or gets reworded. The answer-pattern example lost its unsourced "25-40% more calls" figure.
+
 ## 2026-12-17
 
 ### Changed
