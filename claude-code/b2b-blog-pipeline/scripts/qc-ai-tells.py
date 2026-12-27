@@ -102,7 +102,7 @@ QC_BLOCK = re.compile(r"^##?#?\s+(?:Stage 3 QC Report|QC Report|External Link Ch
 def body_range(lines: list[str]) -> tuple[int, int]:
     intro = next((i for i, l in enumerate(lines) if re.match(r"^##\s+Introduction\b", l)), None)
     # The TL;DR (or Quick Summary) sits above the Introduction and is published copy: scan it too.
-    summ = next((i for i, l in enumerate(lines) if re.match(r"^#{2,3}\s+(?:TL;?DR|Quick Summary)\b", l, re.I)), None)
+    summ = next((i for i, l in enumerate(lines) if re.match(r"^#{2,3}\s+(?:TL;?DR|Key Takeaways|Quick Summary)\b", l, re.I)), None)
     start = min(x for x in (intro, summ, len(lines)) if x is not None) if (intro is not None or summ is not None) else 0
     end = len(lines)
     for i in range(start + 1, len(lines)):
